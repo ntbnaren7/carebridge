@@ -1,0 +1,15 @@
+{
+  "name": "carebridge-global-stripe-demo",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Cross-border caregiver meals: Stripe Checkout + Invoice + Metered Billing + Webhooks",
+  "scripts": {
+    "start": "node server.mjs",
+    "dev": "node --watch server.mjs",
+    "test": "node --test test/*.test.mjs",
+    "stripe:seed": "node scripts/seed-catalog.mjs",
+    "stripe:preview": "node scripts/seed-catalog.mjs --preview"
+  },
+  "engines": {"node": ">=20"}
+}

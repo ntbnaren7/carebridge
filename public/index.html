@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <meta name="theme-color" content="#253452"/>
+  <title>CareBridge AfroMeals · Visual African Food &amp; Multi-Currency Stripe Demo</title>
+  <link rel="stylesheet" href="/style.css"/>
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar">
+    <div class="mark">
+      <div class="logo">✳</div>
+      <div><b>carebridge<span>.</span></b><small>AFROMEALS · USD · NGN · INR</small></div>
+    </div>
+    <div class="sidebar-divider"></div>
+    <div class="side-label">DEMO WORKSPACE</div>
+    <button class="nav active" data-view="sponsor"><span>◎</span> Sponsor experience</button>
+    <button class="nav" data-view="counter"><span>▣</span> Chennai food counter / POS</button>
+    <button class="nav" data-view="ops"><span>▤</span> Operations &amp; handoff</button>
+    <button class="nav" data-view="billing"><span>⇄</span> Stripe money flow</button>
+    <button class="nav" data-view="catalog"><span>▦</span> Stripe product catalog</button>
+    <div class="sidebar-spacer"></div>
+    <div class="statusbox">
+      <span class="blink"></span>
+      <div><b id="mode-label">Checking Stripe status…</b><small id="mode-description">Sandbox integration</small></div>
+    </div>
+    <div class="side-note">Sandbox demonstration only. Menu &amp; photos adapted from EbiHealth360 African Food; supplier listings are sample placeholders.</div>
+  </aside>
+  <main>
+    <header>
+      <div class="crumb">CareBridge AfroMeals <span>/</span> <span id="crumb-label">Sponsor experience</span></div>
+      <div class="header-right">
+        <div class="currency-switch" id="header-currency" role="group" aria-label="Display &amp; Checkout currency">
+          <button type="button" class="curr-btn active" data-curr="usd">$ USD</button>
+          <button type="button" class="curr-btn" data-curr="ngn">₦ NGN</button>
+          <button type="button" class="curr-btn" data-curr="inr">₹ INR</button>
+        </div>
+        <span class="avatar">CB</span>
+      </div>
+    </header>
+    <div class="content">
+      <!-- SCENARIO 1: NIGERIA -> CHENNAI SPONSOR -->
+      <section class="view" id="view-sponsor">
+        <div class="hero-split">
+          <div>
+            <div class="eyebrow">SCENARIO 1 · NIGERIA → CHENNAI CARE SPONSORSHIP</div>
+            <h1>Familiar African meals.<br/><em>Paid in USD, NGN, or INR.</em></h1>
+            <p class="lead">Let families in Lagos and across the diaspora sponsor freshly cooked African dishes for caregivers and loved ones near Indian hospitals—with Stripe Checkout in <b>USD ($)</b>, <b>Nigerian Naira (₦)</b>, or <b>Indian Rupee (₹)</b>.</p>
+            <div class="hero-stats">
+              <div><strong>10 dishes</strong><span>6 African cuisines</span></div>
+              <div><strong>3 currencies</strong><span>USD · NGN · INR Checkout</span></div>
+              <div><strong>Human-first</strong><span>Allergy &amp; patient hold</span></div>
+            </div>
+          </div>
+          <div class="hero-mosaic" aria-label="Featured African dishes">
+            <figure><img src="/images/jollof.jpg" alt="Jollof Rice &amp; Grilled Chicken"/><figcaption><b>Jollof Rice</b><span>Nigeria</span></figcaption></figure>
+            <figure><img src="/images/egusi.jpg" alt="Egusi Soup &amp; Pounded Yam"/><figcaption><b>Egusi &amp; Yam</b><span>Nigeria</span></figcaption></figure>
+            <figure><img src="/images/suya.jpg" alt="Suya Skewers"/><figcaption><b>Suya Skewers</b><span>Nigeria</span></figcaption></figure>
+            <figure><img src="/images/fufu.jpg" alt="Fufu &amp; Palm Nut Soup"/><figcaption><b>Fufu &amp; Soup</b><span>Ghana</span></figcaption></figure>
+          </div>
+        </div>
+
+        <form id="order-form">
+          <!-- VISUAL FOOD GALLERY -->
+          <div class="panel gallery-panel">
+            <div class="section-head" style="margin-bottom:10px">
+              <div>
+                <div class="panel-index">01 <span>CHOOSE AFRICAN FOOD (EBIHEALTH360 MENU)</span></div>
+                <h3>Select one or more dishes for your meal package</h3>
+              </div>
+              <div class="currency-switch compact" id="sponsor-currency-bar">
+                <button type="button" class="curr-btn active" data-curr="usd">$ USD</button>
+                <button type="button" class="curr-btn" data-curr="ngn">₦ NGN</button>
+                <button type="button" class="curr-btn" data-curr="inr">₹ INR</button>
+              </div>
+            </div>
+            <div class="filter-bar" id="sponsor-filters"></div>
+            <div class="visual-food-grid" id="sponsor-food-gallery"></div>
+            <div class="selected-dishes-bar" id="sponsor-selected-bar"></div>
+            <input type="hidden" name="dish" id="sponsor-dish-input" value="Jollof Rice &amp; Grilled Chicken"/>
+            <input type="hidden" name="currency" id="sponsor-currency-input" value="usd"/>
+          </div>
+
+          <!-- BUNDLES -->
+          <div class="panel" style="margin-top:18px">
+            <div class="panel-index">02 <span>SELECT MEAL PACKAGE</span></div>
+            <h3>Choose how many meals to sponsor</h3>
+            <p class="help">All package totals update live in your selected currency (<b id="sponsor-curr-label">USD ($)</b>) and open a real Stripe sandbox Checkout session in that currency.</p>
+            <div class="plans" id="plans">
+              <label class="plan selected" data-plan="starter"><input type="radio" name="plan" value="starter" checked/><div class="tag">START SMALL</div><b>Comfort 7</b><span>7 home-style meals</span><strong class="plan-price" data-plan-price="starter">$49.00</strong></label>
+              <label class="plan" data-plan="family"><input type="radio" name="plan" value="family"/><div class="tag">MOST POPULAR</div><b>Family 14</b><span>14 home-style meals</span><strong class="plan-price" data-plan-price="family">$89.00</strong></label>
+              <label class="plan" data-plan="plus"><input type="radio" name="plan" value="plus"/><div class="tag">WITH SUPPORT</div><b>Care Plus 14</b><span>Meals + coordination</span><strong class="plan-price" data-plan-price="plus">$109.00</strong></label>
+            </div>
+          </div>
+
+          <!-- SPONSOR & RECIPIENT DETAILS -->
+          <div class="form-grid" style="margin-top:18px">
+            <div class="panel">
+              <div class="panel-index">03 <span>WHO PAYS</span></div>
+              <h3>Sponsor outside India</h3>
+              <p class="help">Fictional overseas sponsor details for cross-border Stripe Checkout.</p>
+              <label>Name<input name="payerName" required value="Ade Okafor"/></label>
+              <label>Email<input name="payerEmail" type="email" required value="ade@example.com"/></label>
+              <div class="two">
+                <label>Country
+                  <select name="payerCountry">
+                    <option value="NG" selected>Nigeria</option>
+                    <option value="GH">Ghana</option>
+                    <option value="KE">Kenya</option>
+                    <option value="UG">Uganda</option>
+                    <option value="RW">Rwanda</option>
+                    <option value="ZA">South Africa</option>
+                    <option value="GB">United Kingdom</option>
+                    <option value="US">United States</option>
+                    <option value="CA">Canada</option>
+                    <option value="AE">United Arab Emirates</option>
+                  </select>
+                </label>
+                <label>Postal code<input name="payerPostal" required value="100001"/></label>
+              </div>
+              <label>Street address<input name="payerStreet" required value="14 Bode Thomas Street, Surulere (fictional test details)"/></label>
+              <label>Billing city<input name="payerCity" required value="Lagos"/></label>
+            </div>
+            <div class="panel">
+              <div class="panel-index">04 <span>WHO RECEIVES</span></div>
+              <h3>Caregiver or patient in India</h3>
+              <p class="help">Local kitchen fulfillment and hospital drop-off details.</p>
+              <label>Recipient name<input name="recipientName" value="Ngozi Okafor" required/></label>
+              <label>Destination city
+                <select id="city" name="city">
+                  <option selected>Chennai</option>
+                  <option>Delhi</option>
+                  <option>Mumbai</option>
+                  <option>Bengaluru</option>
+                  <option>Hyderabad</option>
+                  <option>Kolkata</option>
+                </select>
+              </label>
+              <label>Hospital / nearby landmark<input name="hospital" value="MIOT International" required/></label>
+              <label>Delivery address<input name="deliveryAddress" value="Sample serviced apartment, Manapakkam (fictional)" required/></label>
+              <div class="two">
+                <label>Meals intended for
+                  <select id="mealFor" name="mealFor">
+                    <option value="caregiver">Caregiver / visitor</option>
+                    <option value="patient">Patient</option>
+                  </select>
+                </label>
+                <label>Declared food allergies?
+                  <select id="allergy" name="allergy">
+                    <option value="no">No</option>
+                    <option value="yes">Yes / uncertain</option>
+                  </select>
+                </label>
+              </div>
+              <div class="safety" id="safety-banner">
+                <b>Safety first</b>
+                <span>Patient meals and allergy concerns trigger a human review. The app never approves a clinical diet.</span>
+              </div>
+            </div>
+            <div class="panel wide">
+              <div class="provider" id="provider">
+                <span class="provider-icon">🍲</span>
+                <div><b id="provider-name">Naija Table Chennai</b><small id="provider-details">Guindy / central Chennai · Nigerian home-style</small></div>
+                <span class="unverified">DEMO SUPPLIER</span>
+              </div>
+              <p class="fine">Sandbox test card 4242 4242 4242 4242 is for Stripe test mode only. NGN presentment in sandbox does not certify Nigerian production acquiring eligibility; all suppliers are fictional demonstration placeholders.</p>
+              <div class="action-line">
+                <div><b id="total">$49.00</b><small id="total-caption">Comfort 7 · Jollof Rice &amp; Grilled Chicken · USD Checkout</small></div>
+                <button class="btn primary" type="submit">Create sponsor order <span>→</span></button>
+              </div>
+            </div>
+          </div>
+        </form>
+        <div class="panel result hidden" id="order-result">
+          <div class="section-head"><h2>Sponsor order created</h2><span class="pill" id="order-status">DRAFT</span></div>
+          <div id="order-details" class="result-body"></div>
+          <div id="result-actions" class="button-row"></div>
+          <p class="fine">Payment success is recognized from Stripe's verified webhook—not from the customer returning to this page.</p>
+        </div>
+      </section>
+
+      <!-- SCENARIO 2: CHENNAI WALK-IN COUNTER / POS -->
+      <section class="view hidden" id="view-counter">
+        <div class="eyebrow">SCENARIO 2 · CHENNAI WALK-IN COUNTER / SIMULATED POS</div>
+        <h1>Pay in person at the counter.<br/><em>Unified kitchen queue.</em></h1>
+        <p class="lead">A caregiver visits the Chennai counter, picks an African meal visually, chooses <b>₹ INR</b>, <b>₦ NGN</b>, or <b>$ USD</b>, sees the simulated countertop reader prop, and pays via Stripe sandbox online Checkout.</p>
+
+        <div class="terminal-limit-banner">
+          <strong>Stripe Terminal limitation for India:</strong>
+          <span>Stripe Terminal (physical card readers) is <b>not currently supported for Indian locations</b>. The countertop card reader below is an <b>interactive visual prop only</b>—clicking <i>Animate card tap</i> does not charge a card. Real sandbox payment runs through <b>Stripe online Checkout (card-not-present)</b>.</span>
+        </div>
+
+        <div class="counter-layout">
+          <form id="counter-form" class="panel">
+            <div class="section-head" style="margin-bottom:8px">
+              <div>
+                <div class="panel-index">01 <span>COUNTER MENU (VISUAL)</span></div>
+                <h3>Select African meal at counter</h3>
+              </div>
+              <div class="currency-switch compact" id="counter-currency-bar">
+                <button type="button" class="curr-btn" data-curr="usd">$ USD</button>
+                <button type="button" class="curr-btn" data-curr="ngn">₦ NGN</button>
+                <button type="button" class="curr-btn active" data-curr="inr">₹ INR</button>
+              </div>
+            </div>
+            <input type="hidden" name="currency" id="counter-currency-input" value="inr"/>
+            <div class="filter-bar" id="counter-filters"></div>
+            <div class="dish-grid" id="counter-dishes"></div>
+
+            <div class="panel-index" style="margin-top:20px">02 <span>CAREGIVER &amp; SAFETY CHECK</span></div>
+            <label style="margin-top:10px">Caregiver / walk-in name<input name="recipientName" id="counter-name" required value="Ngozi Okafor"/></label>
+            <div class="two">
+              <label>Counter city
+                <select name="city" id="counter-city">
+                  <option selected>Chennai</option>
+                  <option>Delhi</option>
+                  <option>Mumbai</option>
+                  <option>Bengaluru</option>
+                  <option>Hyderabad</option>
+                  <option>Kolkata</option>
+                </select>
+              </label>
+              <label>Receipt email (optional)<input name="payerEmail" id="counter-email" type="email" placeholder="ngozi@example.com"/></label>
+            </div>
+            <div class="two">
+              <label>Meal intended for
+                <select name="mealFor" id="counter-mealFor">
+                  <option value="caregiver">Caregiver / visitor</option>
+                  <option value="patient">Patient</option>
+                </select>
+              </label>
+              <label>Declared food allergies?
+                <select name="allergy" id="counter-allergy">
+                  <option value="no">No</option>
+                  <option value="yes">Yes / uncertain</option>
+                </select>
+              </label>
+            </div>
+            <div class="safety" id="counter-safety-banner">
+              <b>Safety check active</b>
+              <span id="counter-allergen-note">Check dietary tags before serving. Patient meals or declared allergies stop for human review.</span>
+            </div>
+            <div class="action-line">
+              <div><b id="counter-total">₹350.00</b><small id="counter-selected-label">Jollof Rice &amp; Grilled Chicken · INR counter Checkout</small></div>
+              <button class="btn primary" type="submit">Create counter order <span>→</span></button>
+            </div>
+          </form>
+
+          <div class="panel pos-panel">
+            <div class="panel-index">03 <span>COUNTERTOP VISUAL PROP</span></div>
+            <h3>Simulated POS terminal</h3>
+            <p class="help">Visual countertop prop for demo storytelling. Real sandbox payment uses Stripe's hosted Checkout below.</p>
+
+            <div class="pos-device" id="pos-device">
+              <div class="pos-top-bar">
+                <span class="pos-badge">VISUAL PROP · NOT STRIPE TERMINAL</span>
+                <span class="pos-nfc">((•))</span>
+              </div>
+              <div class="pos-screen">
+                <div class="pos-screen-row">
+                  <img class="pos-thumb" id="pos-thumb" src="/images/jollof.jpg" alt="Jollof Rice &amp; Grilled Chicken"/>
+                  <div>
+                    <div class="pos-merchant" id="pos-merchant">Naija Table Chennai</div>
+                    <div class="pos-amount" id="pos-amount">₹350.00</div>
+                  </div>
+                </div>
+                <div class="pos-dish" id="pos-dish">Jollof Rice &amp; Grilled Chicken</div>
+                <div class="pos-status" id="pos-status">Create a counter order to stage on screen</div>
+                <div class="pos-order-id" id="pos-order-id">Order: —</div>
+              </div>
+              <div class="pos-card-slot">
+                <div class="pos-card" id="pos-card">
+                  <span>VISA TEST</span>
+                  <small>•••• 4242</small>
+                </div>
+                <div class="pos-reader-pad">TAP CARD PROP AREA</div>
+              </div>
+              <div class="pos-keypad" aria-hidden="true">
+                <span>1</span><span>2</span><span>3</span>
+                <span>4</span><span>5</span><span>6</span>
+                <span>7</span><span>8</span><span>9</span>
+                <span class="k-clear">✕</span><span>0</span><span class="k-ok">✓</span>
+              </div>
+            </div>
+
+            <div class="button-row" style="margin-top:16px">
+              <button type="button" class="btn subtle" id="btn-animate-tap">Animate card tap (prop only)</button>
+              <button type="button" class="btn primary" id="btn-counter-checkout" disabled>Charge with Stripe online Checkout →</button>
+            </div>
+            <div class="button-row hidden" id="counter-post-actions">
+              <button type="button" class="btn warn hidden" id="btn-counter-handoff">View human handoff →</button>
+              <button type="button" class="btn subtle" id="btn-counter-ops">View in kitchen queue →</button>
+            </div>
+            <p class="fine" id="pos-disclaimer">Note: <i>Animate card tap</i> is strictly a visual UI animation. <i>Charge with Stripe online Checkout</i> opens a real Stripe sandbox web Checkout session in the selected currency and confirms via signed webhook.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- STRIPE PRODUCT CATALOG -->
+      <section class="view hidden" id="view-catalog">
+        <div class="eyebrow">ACTUAL STRIPE PRODUCT &amp; PRICE OBJECTS</div>
+        <h1>From African kitchen<br/><em>to Stripe catalog.</em></h1>
+        <p class="lead">Products in this view reflect CareBridge bundles plus the 10 African dishes adapted from EbiHealth360. Each seeded item shows its live Stripe sandbox Prices in <b>USD ($)</b>, <b>NGN (₦)</b>, and <b>INR (₹)</b>.</p>
+        <div class="section-head">
+          <h2>Meal packages &amp; African dishes (USD · NGN · INR)</h2>
+          <span class="pill" id="catalog-status">Checking Stripe catalog…</span>
+        </div>
+        <div id="catalog-list" class="catalog-grid"><div class="empty">No catalog loaded.</div></div>
+      </section>
+
+      <!-- UNIFIED OPERATIONS DASHBOARD -->
+      <section class="view hidden" id="view-ops">
+        <div class="eyebrow">UNIFIED KITCHEN &amp; HUMAN ACCOUNTABILITY</div>
+        <h1>One kitchen queue.<br/><em>All currencies &amp; journeys.</em></h1>
+        <p class="lead">Remote sponsor packages (USD / NGN / INR) and Chennai walk-in counter orders feed the same kitchen operations queue after verified Stripe webhook confirmation.</p>
+        <div class="section-head">
+          <h2>Live kitchen order queue</h2>
+          <button class="btn subtle" id="refresh-ops">↻ Refresh</button>
+        </div>
+        <div id="order-list" class="order-list"><div class="empty">Create a sponsor or counter order to populate the kitchen queue.</div></div>
+      </section>
+
+      <!-- STRIPE MONEY FLOW -->
+      <section class="view hidden" id="view-billing">
+        <div class="eyebrow">STRIPE IS THE UNIFIED COMMERCE ENGINE</div>
+        <h1>Two journeys.<br/><em>Three currencies.</em></h1>
+        <p class="lead">Track both journeys end-to-end: Sponsor Checkout (USD / NGN / INR) &amp; Counter Online Checkout (INR / NGN / USD) → signed webhook verification → unified kitchen queue → USD extra-meal invoicing &amp; metered Billing.</p>
+        <div class="pipeline">
+          <div><span>01A</span><b>Sponsor Checkout</b><small>USD · NGN · INR bundles</small></div>
+          <i>+</i>
+          <div><span>01B</span><b>Counter Checkout</b><small>Walk-in INR / NGN / USD</small></div>
+          <i>→</i>
+          <div><span>02</span><b>Signed Webhooks</b><small>Amount + currency checked</small></div>
+          <i>→</i>
+          <div><span>03</span><b>Kitchen + Extras</b><small>Queue, invoice &amp; meter</small></div>
+        </div>
+        <div class="section-head">
+          <h2>Event timeline</h2>
+          <span class="tiny">Actual Stripe events are clearly labelled; offline mode is a simulation</span>
+        </div>
+        <div id="event-list" class="events"><div class="empty">No events yet.</div></div>
+        <div class="explain">
+          <h3>Stretch: usage-based Billing &amp; Invoicing</h3>
+          <p>For overseas sponsor orders, operators can generate a real $7 USD hosted Stripe Invoice for an extra meal, or start a Stripe Billing metered subscription ($3/month base + $7 for first 10 extra meals, $6 thereafter). Counter walk-in orders use direct online Checkout without creating an overseas sponsor invoice.</p>
+        </div>
+      </section>
+
+      <div class="notice" id="notice" role="status"></div>
+    </div>
+  </main>
+</div>
+<script type="module" src="/app.js"></script>
+</body>
+</html>
