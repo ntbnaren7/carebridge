@@ -2,7 +2,7 @@
 
 ## Project Structure & Module Organization
 
-- `server.mjs` serves the browser UI and handles orders, Stripe Checkout, billing, webhooks, and the shared kitchen queue. `api/index.mjs` delegates Vercel API requests to the same handler.
+- `server.mjs` serves the browser UI and handles orders, Stripe Checkout, billing, webhooks, and the shared kitchen queue. Its default export handles requests on Vercel.
 - `public/` contains plain HTML, CSS, and browser JavaScript. Menu photos live in `public/images/`.
 - `scripts/seed-catalog.mjs` defines the Stripe sandbox catalog and writes `data/stripe-catalog.json`. Local order state defaults to `data/state.json`, which Git ignores. Automated tests are in `test/`.
 

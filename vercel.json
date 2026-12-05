@@ -1,10 +1,7 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "rewrites": [
-    { "source": "/api/(.*)", "destination": "/api/index.mjs" }
-  ],
   "functions": {
-    "api/index.mjs": {
+    "server.mjs": {
       "includeFiles": "data/stripe-catalog.json"
     }
   }
