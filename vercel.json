@@ -1,8 +1,4 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "functions": {
-    "server.mjs": {
-      "includeFiles": "data/stripe-catalog.json"
-    }
-  }
+  "framework": "node"
 }

@@ -7,7 +7,6 @@ import { fileURLToPath } from 'node:url';
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const PUBLIC = path.join(ROOT, 'public');
 const STATE_PATH = process.env.CAREBRIDGE_STATE_PATH || (process.env.VERCEL ? '/tmp/carebridge-state.json' : path.join(ROOT, 'data', 'state.json'));
-const CATALOG_PATH = process.env.CAREBRIDGE_CATALOG_PATH || path.join(ROOT, 'data', 'stripe-catalog.json');
 const PORT = Number(process.env.PORT || 4242);
 const SECRET = (process.env.STRIPE_SECRET_KEY || '').trim();
 const WEBHOOK_SECRET = (process.env.STRIPE_WEBHOOK_SECRET || '').trim();
@@ -21,7 +20,11 @@ if (SECRET && !TEST_MODE && !SECRET.includes('REPLACE_ME')) {
 
 function loadCatalog() {
   try {
-    const c = JSON.parse(fs.readFileSync(CATALOG_PATH, 'utf8'));
+    const catalogPath = process.env.CAREBRIDGE_CATALOG_PATH;
+    const rawCatalog = catalogPath
+      ? fs.readFileSync(catalogPath, 'utf8')
+      : fs.readFileSync(new URL('./data/stripe-catalog.json', import.meta.url), 'utf8');
+    const c = JSON.parse(rawCatalog);
     return c.sandbox && c.schemaVersion === 1 ? c : null;
   } catch {
     return null;
