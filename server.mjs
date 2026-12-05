@@ -705,4 +705,5 @@ function attachTestSession(orderId, sessionId) {
   }
 }
 
+export default handle;
 export { handle, verifyStripeSig, PLANS, COUNTER_DISHES, requiresReview, TEST_MODE, resetStateForTest, attachTestSession };
